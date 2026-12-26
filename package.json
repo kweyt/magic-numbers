@@ -1,0 +1,49 @@
+{
+  "name": "magic-numbers",
+  "version": "0.1.0",
+  "description": "Named constants and enums for time, HTTP status codes, and data sizes.",
+  "homepage": "https://github.com/kweyt/magic-numbers#readme",
+  "bugs": {
+    "url": "https://github.com/kweyt/magic-numbers/issues"
+  },
+  "license": "MIT",
+  "author": "Arseniy Ulikhin <aulikhin@kweyt.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kweyt/magic-numbers.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./data": "./dist/data.mjs",
+    "./http": "./dist/http.mjs",
+    "./time": "./dist/time.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "check": "vp check",
+    "dev": "vp pack --watch",
+    "prepack": "vp run build",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  }
+}
