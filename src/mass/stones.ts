@@ -1,3 +1,48 @@
+/** One tonne (t) is approximately 157.4730444177697 stones. */
+export const STONES_IN_TONNE = 157.4730444177697;
+/** One kilogram (kg) is approximately 0.15747304441776971 stones. */
+export const STONES_IN_KILOGRAM = 0.15747304441776971;
+/** One hectogram (hg) is approximately 0.01574730444177697 stones. */
+export const STONES_IN_HECTOGRAM = 0.01574730444177697;
+/** One decagram (dag) is approximately 0.001574730444177697 stones. */
+export const STONES_IN_DECAGRAM = 0.001574730444177697;
+/** One gram (g) is approximately 0.0001574730444177697 stones. */
+export const STONES_IN_GRAM = 0.0001574730444177697;
+/** One decigram (dg) is approximately 0.00001574730444177697 stones. */
+export const STONES_IN_DECIGRAM = 0.00001574730444177697;
+/** One centigram (cg) is approximately 0.000001574730444177697 stones. */
+export const STONES_IN_CENTIGRAM = 0.000001574730444177697;
+/** One milligram (mg) is approximately 1.574730444177697e-7 stones. */
+export const STONES_IN_MILLIGRAM = 1.574730444177697e-7;
+/** One microgram (µg) is approximately 1.5747304441776971e-10 stones. */
+export const STONES_IN_MICROGRAM = 1.5747304441776971e-10;
+/** One nanogram (ng) is approximately 1.574730444177697e-13 stones. */
+export const STONES_IN_NANOGRAM = 1.574730444177697e-13;
+/** One picogram (pg) is approximately 1.574730444177697e-16 stones. */
+export const STONES_IN_PICOGRAM = 1.574730444177697e-16;
+/** One femtogram (fg) is approximately 1.574730444177697e-19 stones. */
+export const STONES_IN_FEMTOGRAM = 1.574730444177697e-19;
+/** One attogram (ag) is approximately 1.574730444177697e-22 stones. */
+export const STONES_IN_ATTOGRAM = 1.574730444177697e-22;
+/** One long ton (UK) equals 160 stones. */
+export const STONES_IN_LONG_TON = 160;
+/** One short ton (US) is approximately 142.85714285714286 stones. */
+export const STONES_IN_SHORT_TON = 142.85714285714286;
+/** One pound (lb) is approximately 0.07142857142857142 stones. */
+export const STONES_IN_POUND = 0.07142857142857142;
+/** One ounce (oz) is approximately 0.004464285714285714 stones. */
+export const STONES_IN_OUNCE = 0.004464285714285714;
+/** One dram (dr) is approximately 0.00027901785714285713 stones. */
+export const STONES_IN_DRAM = 0.00027901785714285713;
+/** One grain (gr) is approximately 0.000010204081632653061 stones. */
+export const STONES_IN_GRAIN = 0.000010204081632653061;
+/** One carat (ct) is approximately 0.00003149460888355394 stones. */
+export const STONES_IN_CARAT = 0.00003149460888355394;
+/** One troy ounce (oz t) is approximately 0.004897959183673469 stones. */
+export const STONES_IN_TROY_OUNCE = 0.004897959183673469;
+/** One dalton (Da) is approximately 2.614901425574811e-28 stones. */
+export const STONES_IN_DALTON = 2.614901425574811e-28;
+
 /**
  * Masses expressed in stones (st).
  * Conversions involving daltons use the 2022 CODATA estimate.
@@ -11,92 +56,47 @@
  */
 export enum Stones {
   /** One tonne (t). */
-  TONNE = 157.4730444177697,
+  TONNE = STONES_IN_TONNE,
   /** One kilogram (kg). */
-  KILOGRAM = 0.15747304441776971,
+  KILOGRAM = STONES_IN_KILOGRAM,
   /** One hectogram (hg). */
-  HECTOGRAM = 0.01574730444177697,
+  HECTOGRAM = STONES_IN_HECTOGRAM,
   /** One decagram (dag). */
-  DECAGRAM = 0.001574730444177697,
+  DECAGRAM = STONES_IN_DECAGRAM,
   /** One gram (g). */
-  GRAM = 0.0001574730444177697,
+  GRAM = STONES_IN_GRAM,
   /** One decigram (dg). */
-  DECIGRAM = 0.00001574730444177697,
+  DECIGRAM = STONES_IN_DECIGRAM,
   /** One centigram (cg). */
-  CENTIGRAM = 0.000001574730444177697,
+  CENTIGRAM = STONES_IN_CENTIGRAM,
   /** One milligram (mg). */
-  MILLIGRAM = 1.574730444177697e-7,
+  MILLIGRAM = STONES_IN_MILLIGRAM,
   /** One microgram (µg). */
-  MICROGRAM = 1.5747304441776971e-10,
+  MICROGRAM = STONES_IN_MICROGRAM,
   /** One nanogram (ng). */
-  NANOGRAM = 1.574730444177697e-13,
+  NANOGRAM = STONES_IN_NANOGRAM,
   /** One picogram (pg). */
-  PICOGRAM = 1.574730444177697e-16,
+  PICOGRAM = STONES_IN_PICOGRAM,
   /** One femtogram (fg). */
-  FEMTOGRAM = 1.574730444177697e-19,
+  FEMTOGRAM = STONES_IN_FEMTOGRAM,
   /** One attogram (ag). */
-  ATTOGRAM = 1.574730444177697e-22,
+  ATTOGRAM = STONES_IN_ATTOGRAM,
   /** One long ton (UK). */
-  LONG_TON = 160,
+  LONG_TON = STONES_IN_LONG_TON,
   /** One short ton (US). */
-  SHORT_TON = 142.85714285714286,
+  SHORT_TON = STONES_IN_SHORT_TON,
   /** One pound (lb). */
-  POUND = 0.07142857142857142,
+  POUND = STONES_IN_POUND,
   /** One ounce (oz). */
-  OUNCE = 0.004464285714285714,
+  OUNCE = STONES_IN_OUNCE,
   /** One dram (dr). */
-  DRAM = 0.00027901785714285713,
+  DRAM = STONES_IN_DRAM,
   /** One grain (gr). */
-  GRAIN = 0.000010204081632653061,
+  GRAIN = STONES_IN_GRAIN,
   /** One carat (ct). */
-  CARAT = 0.00003149460888355394,
+  CARAT = STONES_IN_CARAT,
   /** One troy ounce (oz t). */
-  TROY_OUNCE = 0.004897959183673469,
+  TROY_OUNCE = STONES_IN_TROY_OUNCE,
   /** One dalton (Da). */
-  DALTON = 2.614901425574811e-28,
+  DALTON = STONES_IN_DALTON,
 }
-
-/** One tonne (t) is approximately 157.4730444177697 stones. */
-export const STONES_IN_TONNE = Stones.TONNE;
-/** One kilogram (kg) is approximately 0.15747304441776971 stones. */
-export const STONES_IN_KILOGRAM = Stones.KILOGRAM;
-/** One hectogram (hg) is approximately 0.01574730444177697 stones. */
-export const STONES_IN_HECTOGRAM = Stones.HECTOGRAM;
-/** One decagram (dag) is approximately 0.001574730444177697 stones. */
-export const STONES_IN_DECAGRAM = Stones.DECAGRAM;
-/** One gram (g) is approximately 0.0001574730444177697 stones. */
-export const STONES_IN_GRAM = Stones.GRAM;
-/** One decigram (dg) is approximately 0.00001574730444177697 stones. */
-export const STONES_IN_DECIGRAM = Stones.DECIGRAM;
-/** One centigram (cg) is approximately 0.000001574730444177697 stones. */
-export const STONES_IN_CENTIGRAM = Stones.CENTIGRAM;
-/** One milligram (mg) is approximately 1.574730444177697e-7 stones. */
-export const STONES_IN_MILLIGRAM = Stones.MILLIGRAM;
-/** One microgram (µg) is approximately 1.5747304441776971e-10 stones. */
-export const STONES_IN_MICROGRAM = Stones.MICROGRAM;
-/** One nanogram (ng) is approximately 1.574730444177697e-13 stones. */
-export const STONES_IN_NANOGRAM = Stones.NANOGRAM;
-/** One picogram (pg) is approximately 1.574730444177697e-16 stones. */
-export const STONES_IN_PICOGRAM = Stones.PICOGRAM;
-/** One femtogram (fg) is approximately 1.574730444177697e-19 stones. */
-export const STONES_IN_FEMTOGRAM = Stones.FEMTOGRAM;
-/** One attogram (ag) is approximately 1.574730444177697e-22 stones. */
-export const STONES_IN_ATTOGRAM = Stones.ATTOGRAM;
-/** One long ton (UK) equals 160 stones. */
-export const STONES_IN_LONG_TON = Stones.LONG_TON;
-/** One short ton (US) is approximately 142.85714285714286 stones. */
-export const STONES_IN_SHORT_TON = Stones.SHORT_TON;
-/** One pound (lb) is approximately 0.07142857142857142 stones. */
-export const STONES_IN_POUND = Stones.POUND;
-/** One ounce (oz) is approximately 0.004464285714285714 stones. */
-export const STONES_IN_OUNCE = Stones.OUNCE;
-/** One dram (dr) is approximately 0.00027901785714285713 stones. */
-export const STONES_IN_DRAM = Stones.DRAM;
-/** One grain (gr) is approximately 0.000010204081632653061 stones. */
-export const STONES_IN_GRAIN = Stones.GRAIN;
-/** One carat (ct) is approximately 0.00003149460888355394 stones. */
-export const STONES_IN_CARAT = Stones.CARAT;
-/** One troy ounce (oz t) is approximately 0.004897959183673469 stones. */
-export const STONES_IN_TROY_OUNCE = Stones.TROY_OUNCE;
-/** One dalton (Da) is approximately 2.614901425574811e-28 stones. */
-export const STONES_IN_DALTON = Stones.DALTON;

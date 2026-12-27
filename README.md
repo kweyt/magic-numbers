@@ -22,6 +22,8 @@ const isOk = (status: number) => status === HTTP_OK;
 
 ## Enums
 
+Use the named constants when comparing plain numbers, such as `Response.status`. They have numeric literal types (for example, `HTTP_OK` is typed as `200`), so these comparisons work with `typescript/no-unsafe-enum-comparison` enabled.
+
 Each category also exports numeric enums, available from the root as well:
 
 ```ts

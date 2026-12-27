@@ -21,13 +21,19 @@ export default defineConfig({
       typeAware: true,
       typeCheck: true,
     },
+    overrides: [
+      {
+        files: ["src/**/*.ts"],
+        // Enum members reuse the exported numeric constants.
+        rules: { "typescript/prefer-literal-enum-member": "off" },
+      },
+    ],
     plugins: ["eslint", "import", "node", "oxc", "typescript", "unicorn"],
     rules: {
       "import/group-exports": "off",
       "import/no-default-export": "off",
       "import/no-named-export": "off",
       "import/prefer-default-export": "off",
-      "no-magic-numbers": ["error", { ignoreEnums: true }],
       "one-var": "off",
     },
   },

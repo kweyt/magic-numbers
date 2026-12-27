@@ -1,6 +1,6 @@
 {
   "name": "magic-numbers",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Named constants and enums for time, HTTP status codes, data sizes, and mass.",
   "homepage": "https://github.com/kweyt/magic-numbers#readme",
   "bugs": {
