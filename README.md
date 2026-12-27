@@ -7,6 +7,7 @@ Import from a category:
 ```ts
 import { BYTES_IN_KIB } from "magic-numbers/data";
 import { HTTP_OK, HTTP_NOT_FOUND } from "magic-numbers/http";
+import { GRAMS_IN_KILOGRAM, MILLIGRAMS_IN_GRAM } from "magic-numbers/mass";
 import { MS_IN_SECOND, MS_IN_MINUTE, MS_IN_HOUR } from "magic-numbers/time";
 ```
 
@@ -21,22 +22,50 @@ const isOk = (status: number) => status === HTTP_OK;
 
 ## Enums
 
-Each category also exports a numeric enum, available from the root as well:
+Each category also exports numeric enums, available from the root as well:
 
 ```ts
-import { Bytes, HttpStatus, Milliseconds } from "magic-numbers";
+import { Bytes, Grams, HttpStatus, Milliseconds } from "magic-numbers";
 
 const cacheLifetime = 2 * Milliseconds.HOUR; // 7_200_000
 const uploadLimit = 5 * Bytes.MIB; // 5_242_880
+const mass = 250 * Grams.MILLIGRAM; // 0.25 grams
 const status = HttpStatus.NOT_FOUND; // 404
 const name = HttpStatus[status]; // "NOT_FOUND"
 ```
 
-| Category              | Constants                                                                  | Enum           |
-| --------------------- | -------------------------------------------------------------------------- | -------------- |
-| [Time](./src/time.ts) | `MS_IN_SECOND` through `MS_IN_WEEK`                                        | `Milliseconds` |
-| [HTTP](./src/http.ts) | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, …                   | `HttpStatus`   |
-| [Data](./src/data.ts) | `BYTES_IN_KB` through `BYTES_IN_PB`, `BYTES_IN_KIB` through `BYTES_IN_PIB` | `Bytes`        |
+| Category                    | Constants                                                                  | Enum                              |
+| --------------------------- | -------------------------------------------------------------------------- | --------------------------------- |
+| [Time](./src/time.ts)       | `MS_IN_SECOND` through `MS_IN_WEEK`                                        | `Milliseconds`                    |
+| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, …                   | `HttpStatus`                      |
+| [Data](./src/data.ts)       | `BYTES_IN_KB` through `BYTES_IN_PB`, `BYTES_IN_KIB` through `BYTES_IN_PIB` | `Bytes`                           |
+| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …                           | `Kilograms`, `Grams`, `Pounds`, … |
 
 Time values are fixed durations: a day is 24 hours and a week is 7 days.
 Data sizes use decimal units (1 KB = 1000 bytes) and binary units (1 KiB = 1024 bytes).
+
+## Mass conversions
+
+Multiply by `<OUTPUT_UNITS>_IN_<INPUT_UNIT>` to convert between any two different units.
+Import from `magic-numbers/mass` or choose a subpath by output unit:
+
+```ts
+import { GRAMS_IN_POUND, Grams } from "magic-numbers/mass/grams";
+import { KILOGRAMS_IN_MILLIGRAM } from "magic-numbers/mass/kilograms";
+import { TroyOunces } from "magic-numbers/mass/troy-ounces";
+
+const kilograms = 500 * KILOGRAMS_IN_MILLIGRAM; // 0.0005
+const grams = 2 * GRAMS_IN_POUND; // 907.18474
+const goldInGrams = 2 * Grams.TROY_OUNCE; // 62.2069536
+const goldInTroyOunces = 960 * TroyOunces.GRAIN; // 2
+```
+
+| Group                     | Output subpaths under `magic-numbers/mass/`                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Metric                    | `tonnes`, `kilograms`, `hectograms`, `decagrams`, `grams`, `decigrams`, `centigrams`, `milligrams`, `micrograms`, `nanograms`, `picograms`, `femtograms`, `attograms` |
+| Imperial and US customary | `long-tons`, `short-tons`, `stones`, `pounds`, `ounces`, `drams`, `grains`                                                                                            |
+| Specialized               | `carats`, `troy-ounces`, `daltons`                                                                                                                                    |
+
+A `TONNE` is 1,000 kg, a `LONG_TON` is 2,240 lb, and a `SHORT_TON` is 2,000 lb.
+`OUNCE` and `DRAM` refer to avoirdupois mass, not volume. Use `TROY_OUNCE` for precious metals.
+One metric carat is 0.2 g. Dalton conversions use the [2022 CODATA estimate](https://physics.nist.gov/cgi-bin/cuu/Value?ukg=) of approximately 1.66053906892 × 10⁻²⁴ g.

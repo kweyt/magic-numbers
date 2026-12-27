@@ -24,13 +24,13 @@ export enum Milliseconds {
   WEEK = 604_800_000,
 }
 
-/** Number of milliseconds in one second. */
+/** One second equals 1,000 milliseconds. */
 export const MS_IN_SECOND = Milliseconds.SECOND;
-/** Number of milliseconds in one minute. */
+/** One minute equals 60,000 milliseconds. */
 export const MS_IN_MINUTE = Milliseconds.MINUTE;
-/** Number of milliseconds in one hour. */
+/** One hour equals 3,600,000 milliseconds. */
 export const MS_IN_HOUR = Milliseconds.HOUR;
-/** Number of milliseconds in a 24-hour day. */
+/** One fixed 24-hour day equals 86,400,000 milliseconds. */
 export const MS_IN_DAY = Milliseconds.DAY;
-/** Number of milliseconds in seven 24-hour days. */
+/** One fixed seven-day week equals 604,800,000 milliseconds. */
 export const MS_IN_WEEK = Milliseconds.WEEK;

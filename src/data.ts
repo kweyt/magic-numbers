@@ -35,24 +35,24 @@ export enum Bytes {
   PIB = 1_125_899_906_842_624,
 }
 
-/** Number of bytes in one kilobyte (kB). */
+/** One kilobyte (kB) equals 1,000 bytes. */
 export const BYTES_IN_KB = Bytes.KB;
-/** Number of bytes in one megabyte (MB). */
+/** One megabyte (MB) equals 1,000,000 bytes. */
 export const BYTES_IN_MB = Bytes.MB;
-/** Number of bytes in one gigabyte (GB). */
+/** One gigabyte (GB) equals 1,000,000,000 bytes. */
 export const BYTES_IN_GB = Bytes.GB;
-/** Number of bytes in one terabyte (TB). */
+/** One terabyte (TB) equals 1,000,000,000,000 bytes. */
 export const BYTES_IN_TB = Bytes.TB;
-/** Number of bytes in one petabyte (PB). */
+/** One petabyte (PB) equals 1,000,000,000,000,000 bytes. */
 export const BYTES_IN_PB = Bytes.PB;
 
-/** Number of bytes in one kibibyte (KiB). */
+/** One kibibyte (KiB) equals 1,024 bytes. */
 export const BYTES_IN_KIB = Bytes.KIB;
-/** Number of bytes in one mebibyte (MiB). */
+/** One mebibyte (MiB) equals 1,048,576 bytes. */
 export const BYTES_IN_MIB = Bytes.MIB;
-/** Number of bytes in one gibibyte (GiB). */
+/** One gibibyte (GiB) equals 1,073,741,824 bytes. */
 export const BYTES_IN_GIB = Bytes.GIB;
-/** Number of bytes in one tebibyte (TiB). */
+/** One tebibyte (TiB) equals 1,099,511,627,776 bytes. */
 export const BYTES_IN_TIB = Bytes.TIB;
-/** Number of bytes in one pebibyte (PiB). */
+/** One pebibyte (PiB) equals 1,125,899,906,842,624 bytes. */
 export const BYTES_IN_PIB = Bytes.PIB;

@@ -33,10 +33,7 @@ export default defineConfig({
   },
 
   pack: {
-    dts: {
-      generator: "tsrs",
-    },
-    entry: ["src/index.ts", "src/data.ts", "src/http.ts", "src/time.ts"],
+    entry: ["src/index.ts", "src/data.ts", "src/http.ts", "src/mass/*.ts", "src/time.ts"],
     exports: true,
   },
 
