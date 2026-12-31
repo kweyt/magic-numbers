@@ -36,15 +36,52 @@ const status = HttpStatus.NOT_FOUND; // 404
 const name = HttpStatus[status]; // "NOT_FOUND"
 ```
 
-| Category                    | Constants                                                                  | Enum                              |
-| --------------------------- | -------------------------------------------------------------------------- | --------------------------------- |
-| [Time](./src/time.ts)       | `MS_IN_SECOND` through `MS_IN_WEEK`                                        | `Milliseconds`                    |
-| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, …                   | `HttpStatus`                      |
-| [Data](./src/data.ts)       | `BYTES_IN_KB` through `BYTES_IN_PB`, `BYTES_IN_KIB` through `BYTES_IN_PIB` | `Bytes`                           |
-| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …                           | `Kilograms`, `Grams`, `Pounds`, … |
+| Category                    | Constants                                                | Enum                              |
+| --------------------------- | -------------------------------------------------------- | --------------------------------- |
+| [Time](./src/time.ts)       | `MS_IN_SECOND` through `MS_IN_WEEK`                      | `Milliseconds`                    |
+| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                      |
+| [Data](./src/data/index.ts) | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …   |
+| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, … |
 
 Time values are fixed durations: a day is 24 hours and a week is 7 days.
-Data sizes use decimal units (1 KB = 1000 bytes) and binary units (1 KiB = 1024 bytes).
+
+## Data conversions
+
+Multiply by `<OUTPUT_UNITS>_IN_<INPUT_UNIT>` to convert between any two different units.
+Import from `magic-numbers/data` or choose a subpath by output unit:
+
+```ts
+import { BITS_IN_NIBBLE } from "magic-numbers/data/bits";
+import { Bytes } from "magic-numbers/data/bytes";
+import { MEBIBYTES_IN_GIB } from "magic-numbers/data/mebibytes";
+import { Megabytes } from "magic-numbers/data/megabytes";
+
+const bits = 3 * BITS_IN_NIBBLE; // 12
+const bytes = 2 * Bytes.MBIT; // 250_000
+const megabytes = 5 * Megabytes.MIB; // 5.24288
+const mebibytes = 2 * MEBIBYTES_IN_GIB; // 2048
+```
+
+The 43 units include `BIT` → `bits`, `NIBBLE` → `nibbles` (4 bits), and `BYTE` → `bytes` (8 bits).
+The table pairs each prefixed input key with its output subpath under `magic-numbers/data/`.
+Decimal prefixes use powers of 1000; binary prefixes use powers of 1024.
+
+| Decimal bytes        | Decimal bits          | Binary bytes         | Binary bits           |
+| -------------------- | --------------------- | -------------------- | --------------------- |
+| `KB` → `kilobytes`   | `KBIT` → `kilobits`   | `KIB` → `kibibytes`  | `KIBIT` → `kibibits`  |
+| `MB` → `megabytes`   | `MBIT` → `megabits`   | `MIB` → `mebibytes`  | `MIBIT` → `mebibits`  |
+| `GB` → `gigabytes`   | `GBIT` → `gigabits`   | `GIB` → `gibibytes`  | `GIBIT` → `gibibits`  |
+| `TB` → `terabytes`   | `TBIT` → `terabits`   | `TIB` → `tebibytes`  | `TIBIT` → `tebibits`  |
+| `PB` → `petabytes`   | `PBIT` → `petabits`   | `PIB` → `pebibytes`  | `PIBIT` → `pebibits`  |
+| `EB` → `exabytes`    | `EBIT` → `exabits`    | `EIB` → `exbibytes`  | `EIBIT` → `exbibits`  |
+| `ZB` → `zettabytes`  | `ZBIT` → `zettabits`  | `ZIB` → `zebibytes`  | `ZIBIT` → `zebibits`  |
+| `YB` → `yottabytes`  | `YBIT` → `yottabits`  | `YIB` → `yobibytes`  | `YIBIT` → `yobibits`  |
+| `RB` → `ronnabytes`  | `RBIT` → `ronnabits`  | `RIB` → `robibytes`  | `RIBIT` → `robibits`  |
+| `QB` → `quettabytes` | `QBIT` → `quettabits` | `QIB` → `quebibytes` | `QIBIT` → `quebibits` |
+
+Conversion factors are JavaScript `number` values. Fractional results can round, and integers above
+`Number.MAX_SAFE_INTEGER` may lose precision. For example, one pebibyte is exactly 2⁵³ bits,
+but adding one bit to that value won't change it.
 
 ## Mass conversions
 
