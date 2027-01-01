@@ -1,7 +1,7 @@
 {
   "name": "magic-numbers",
   "version": "0.3.0",
-  "description": "Named constants and enums for time, HTTP status codes, data sizes, and mass.",
+  "description": "Named constants and enums for time, HTTP status codes, integer limits, data sizes, and mass.",
   "homepage": "https://github.com/kweyt/magic-numbers#readme",
   "bugs": {
     "url": "https://github.com/kweyt/magic-numbers/issues"
@@ -64,6 +64,7 @@
     "./data/zettabits": "./dist/data/zettabits.mjs",
     "./data/zettabytes": "./dist/data/zettabytes.mjs",
     "./http": "./dist/http.mjs",
+    "./integers": "./dist/integers.mjs",
     "./mass": "./dist/mass/index.mjs",
     "./mass/attograms": "./dist/mass/attograms.mjs",
     "./mass/carats": "./dist/mass/carats.mjs",

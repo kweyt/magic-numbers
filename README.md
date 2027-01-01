@@ -7,6 +7,7 @@ Import from a category:
 ```ts
 import { BYTES_IN_KIB } from "magic-numbers/data";
 import { HTTP_OK, HTTP_NOT_FOUND } from "magic-numbers/http";
+import { UINT8_MAX, INT16_MIN, UINT32_MAX } from "magic-numbers/integers";
 import { GRAMS_IN_KILOGRAM, MILLIGRAMS_IN_GRAM } from "magic-numbers/mass";
 import { MS_IN_SECOND, MS_IN_MINUTE, MS_IN_HOUR } from "magic-numbers/time";
 ```
@@ -36,12 +37,18 @@ const status = HttpStatus.NOT_FOUND; // 404
 const name = HttpStatus[status]; // "NOT_FOUND"
 ```
 
-| Category                    | Constants                                                | Enum                                  |
-| --------------------------- | -------------------------------------------------------- | ------------------------------------- |
-| [Time](./src/time/index.ts) | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
-| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
-| [Data](./src/data/index.ts) | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
-| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
+| Category                      | Constants                                                | Enum                                  |
+| ----------------------------- | -------------------------------------------------------- | ------------------------------------- |
+| [Time](./src/time/index.ts)   | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
+| [HTTP](./src/http.ts)         | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
+| [Integers](./src/integers.ts) | `UINT8_MAX`, `INT16_MIN`, `UINT32_MAX`, …                | `Uint8`, `Int16`, `Uint32`, …         |
+| [Data](./src/data/index.ts)   | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
+| [Mass](./src/mass/index.ts)   | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
+
+## Integer limits
+
+Use `INT` for signed integers and `UINT` for unsigned integers. The 8-, 16-, and 32-bit limits are available as both `number` constants and enum members (for example, `UINT8_MAX` and `Uint8.MAX` are both `255`).
+The 64-bit limits are `bigint` constants only, so values such as `UINT64_MAX` remain exact.
 
 ## Time conversions
 

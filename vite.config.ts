@@ -33,7 +33,7 @@ export default defineConfig({
   },
 
   pack: {
-    entry: ["src/index.ts", "src/data/*.ts", "src/http.ts", "src/mass/*.ts", "src/time/*.ts"],
+    entry: ["src/*.ts", "src/data/*.ts", "src/mass/*.ts", "src/time/*.ts"],
     exports: true,
   },
 
