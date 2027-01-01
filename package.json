@@ -1,7 +1,7 @@
 {
   "name": "magic-numbers",
   "version": "0.3.0",
-  "description": "Named constants and enums for time, HTTP status codes, integer limits, data sizes, and mass.",
+  "description": "Named constants and enums for time, HTTP status codes, network ports, integer limits, data sizes, and mass.",
   "homepage": "https://github.com/kweyt/magic-numbers#readme",
   "bugs": {
     "url": "https://github.com/kweyt/magic-numbers/issues"
@@ -89,6 +89,7 @@
     "./mass/stones": "./dist/mass/stones.mjs",
     "./mass/tonnes": "./dist/mass/tonnes.mjs",
     "./mass/troy-ounces": "./dist/mass/troy-ounces.mjs",
+    "./ports": "./dist/ports.mjs",
     "./time": "./dist/time/index.mjs",
     "./time/attoseconds": "./dist/time/attoseconds.mjs",
     "./time/centuries": "./dist/time/centuries.mjs",

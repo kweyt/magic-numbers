@@ -9,6 +9,7 @@ import { BYTES_IN_KIB } from "magic-numbers/data";
 import { HTTP_OK, HTTP_NOT_FOUND } from "magic-numbers/http";
 import { UINT8_MAX, INT16_MIN, UINT32_MAX } from "magic-numbers/integers";
 import { GRAMS_IN_KILOGRAM, MILLIGRAMS_IN_GRAM } from "magic-numbers/mass";
+import { PORT_HTTP, PORT_HTTPS, PORT_POSTGRESQL } from "magic-numbers/ports";
 import { MS_IN_SECOND, MS_IN_MINUTE, MS_IN_HOUR } from "magic-numbers/time";
 ```
 
@@ -28,19 +29,21 @@ Use the named constants when comparing plain numbers, such as `Response.status`.
 Each category also exports numeric enums, available from the root as well:
 
 ```ts
-import { Bytes, Grams, HttpStatus, Milliseconds } from "magic-numbers";
+import { Bytes, Grams, HttpStatus, Milliseconds, Port } from "magic-numbers";
 
 const cacheLifetime = 2 * Milliseconds.HOUR; // 7_200_000
 const uploadLimit = 5 * Bytes.MIB; // 5_242_880
 const mass = 250 * Grams.MILLIGRAM; // 0.25 grams
 const status = HttpStatus.NOT_FOUND; // 404
 const name = HttpStatus[status]; // "NOT_FOUND"
+const databasePort = Port.POSTGRESQL; // 5432
 ```
 
 | Category                      | Constants                                                | Enum                                  |
 | ----------------------------- | -------------------------------------------------------- | ------------------------------------- |
 | [Time](./src/time/index.ts)   | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
 | [HTTP](./src/http.ts)         | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
+| [Ports](./src/ports.ts)       | `PORT_HTTP`, `PORT_HTTPS`, `PORT_POSTGRESQL`, …          | `Port`                                |
 | [Integers](./src/integers.ts) | `UINT8_MAX`, `INT16_MIN`, `UINT32_MAX`, …                | `Uint8`, `Int16`, `Uint32`, …         |
 | [Data](./src/data/index.ts)   | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
 | [Mass](./src/mass/index.ts)   | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
