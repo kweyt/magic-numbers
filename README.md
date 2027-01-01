@@ -36,14 +36,41 @@ const status = HttpStatus.NOT_FOUND; // 404
 const name = HttpStatus[status]; // "NOT_FOUND"
 ```
 
-| Category                    | Constants                                                | Enum                              |
-| --------------------------- | -------------------------------------------------------- | --------------------------------- |
-| [Time](./src/time.ts)       | `MS_IN_SECOND` through `MS_IN_WEEK`                      | `Milliseconds`                    |
-| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                      |
-| [Data](./src/data/index.ts) | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …   |
-| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, … |
+| Category                    | Constants                                                | Enum                                  |
+| --------------------------- | -------------------------------------------------------- | ------------------------------------- |
+| [Time](./src/time/index.ts) | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
+| [HTTP](./src/http.ts)       | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
+| [Data](./src/data/index.ts) | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
+| [Mass](./src/mass/index.ts) | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
 
-Time values are fixed durations: a day is 24 hours and a week is 7 days.
+## Time conversions
+
+Multiply by `<OUTPUT_UNITS>_IN_<INPUT_UNIT>` to convert between any two different units.
+Import from `magic-numbers/time` or choose a subpath by output unit:
+
+```ts
+import { MS_IN_MINUTE, SECONDS_IN_HOUR } from "magic-numbers/time";
+import { Days } from "magic-numbers/time/days";
+import { Microseconds } from "magic-numbers/time/microseconds";
+
+const timeout = 5 * MS_IN_MINUTE; // 300_000
+const seconds = 2 * SECONDS_IN_HOUR; // 7200
+const days = 3 * Days.WEEK; // 21
+const microseconds = 2 * Microseconds.MILLISECOND; // 2000
+```
+
+`MS_IN_*` and `MILLISECONDS_IN_*` are interchangeable.
+
+| Group            | Output subpaths under `magic-numbers/time/`                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| Subsecond        | `attoseconds`, `femtoseconds`, `picoseconds`, `nanoseconds`, `microseconds`, `milliseconds` |
+| Everyday         | `seconds`, `minutes`, `hours`, `days`, `weeks`, `fortnights`                                |
+| Longer durations | `months`, `quarters`, `years`, `leap-years`, `decades`, `centuries`, `millennia`            |
+
+These are fixed durations, not calendar calculations. A day is 24 hours, a week is 7 days,
+and a fortnight is 14 days. A year is 365 days, a month is 1/12 of that year, and a quarter
+is 3 such months. Use `LEAP_YEAR` for 366 days. Decades, centuries, and millennia use
+365-day years. Very large or fractional conversions can lose precision as JavaScript numbers.
 
 ## Data conversions
 
