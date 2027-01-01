@@ -1,7 +1,7 @@
 {
   "name": "magic-numbers",
   "version": "0.3.0",
-  "description": "Named constants and enums for time, HTTP status codes, network ports, integer limits, data sizes, and mass.",
+  "description": "Named constants and enums for time, network ports, HTTP, WebSocket, gRPC, JSON-RPC, integer limits, data sizes, and mass.",
   "homepage": "https://github.com/kweyt/magic-numbers#readme",
   "bugs": {
     "url": "https://github.com/kweyt/magic-numbers/issues"
@@ -63,8 +63,10 @@
     "./data/zebibytes": "./dist/data/zebibytes.mjs",
     "./data/zettabits": "./dist/data/zettabits.mjs",
     "./data/zettabytes": "./dist/data/zettabytes.mjs",
+    "./grpc": "./dist/grpc.mjs",
     "./http": "./dist/http.mjs",
     "./integers": "./dist/integers.mjs",
+    "./json-rpc": "./dist/json-rpc.mjs",
     "./mass": "./dist/mass/index.mjs",
     "./mass/attograms": "./dist/mass/attograms.mjs",
     "./mass/carats": "./dist/mass/carats.mjs",
@@ -110,6 +112,7 @@
     "./time/seconds": "./dist/time/seconds.mjs",
     "./time/weeks": "./dist/time/weeks.mjs",
     "./time/years": "./dist/time/years.mjs",
+    "./websocket": "./dist/websocket.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {

@@ -39,14 +39,35 @@ const name = HttpStatus[status]; // "NOT_FOUND"
 const databasePort = Port.POSTGRESQL; // 5432
 ```
 
-| Category                      | Constants                                                | Enum                                  |
-| ----------------------------- | -------------------------------------------------------- | ------------------------------------- |
-| [Time](./src/time/index.ts)   | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
-| [HTTP](./src/http.ts)         | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
-| [Ports](./src/ports.ts)       | `PORT_HTTP`, `PORT_HTTPS`, `PORT_POSTGRESQL`, …          | `Port`                                |
-| [Integers](./src/integers.ts) | `UINT8_MAX`, `INT16_MIN`, `UINT32_MAX`, …                | `Uint8`, `Int16`, `Uint32`, …         |
-| [Data](./src/data/index.ts)   | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
-| [Mass](./src/mass/index.ts)   | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
+| Category                        | Constants                                                | Enum                                  |
+| ------------------------------- | -------------------------------------------------------- | ------------------------------------- |
+| [Time](./src/time/index.ts)     | `MS_IN_SECOND`, `SECONDS_IN_MINUTE`, `HOURS_IN_DAY`, …   | `Milliseconds`, `Seconds`, `Hours`, … |
+| [HTTP](./src/http.ts)           | `HTTP_OK`, `HTTP_NOT_FOUND`, `HTTP_TOO_MANY_REQUESTS`, … | `HttpStatus`                          |
+| [Ports](./src/ports.ts)         | `PORT_HTTP`, `PORT_HTTPS`, `PORT_POSTGRESQL`, …          | `Port`                                |
+| [WebSocket](./src/websocket.ts) | `WEBSOCKET_NORMAL_CLOSURE`, `WEBSOCKET_GOING_AWAY`, …    | `WebSocketCloseCode`                  |
+| [gRPC](./src/grpc.ts)           | `GRPC_OK`, `GRPC_NOT_FOUND`, `GRPC_UNAVAILABLE`, …       | `GrpcStatus`                          |
+| [JSON-RPC](./src/json-rpc.ts)   | `JSON_RPC_PARSE_ERROR`, `JSON_RPC_INVALID_REQUEST`, …    | `JsonRpcErrorCode`                    |
+| [Integers](./src/integers.ts)   | `UINT8_MAX`, `INT16_MIN`, `UINT32_MAX`, …                | `Uint8`, `Int16`, `Uint32`, …         |
+| [Data](./src/data/index.ts)     | `BITS_IN_BYTE`, `BYTES_IN_KIB`, `MEGABYTES_IN_MIB`, …    | `Bits`, `Bytes`, `Megabytes`, …       |
+| [Mass](./src/mass/index.ts)     | `GRAMS_IN_KILOGRAM`, `KILOGRAMS_IN_MILLIGRAM`, …         | `Kilograms`, `Grams`, `Pounds`, …     |
+
+## Network
+
+Import from the package root or use a protocol-specific subpath:
+
+```ts
+import { GrpcStatus } from "magic-numbers/grpc";
+import { JSON_RPC_METHOD_NOT_FOUND } from "magic-numbers/json-rpc";
+import { WebSocketCloseCode } from "magic-numbers/websocket";
+
+const status = GrpcStatus.NOT_FOUND; // 5
+const closeCode = WebSocketCloseCode.NORMAL_CLOSURE; // 1000
+const error = { code: JSON_RPC_METHOD_NOT_FOUND, message: "Method not found" };
+```
+
+- [WebSocket close codes](https://www.iana.org/assignments/websocket/websocket.xhtml#close-code-number): 1005, 1006, and 1015 are local indicators. Never send them in a Close frame.
+- [gRPC status codes](https://grpc.io/docs/guides/status-codes/): `GRPC_OK` is 0; the other 16 codes indicate errors.
+- [JSON-RPC 2.0](https://www.jsonrpc.org/specification#error_object): `JsonRpcErrorCode` contains the five predefined errors. Implementation-defined server errors range from `JSON_RPC_SERVER_ERROR_MIN` (−32099) to `JSON_RPC_SERVER_ERROR_MAX` (−32000), inclusive.
 
 ## Integer limits
 
