@@ -1,6 +1,6 @@
 {
   "name": "magic-numbers",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Named constants and enums for time, network ports, HTTP, WebSocket, gRPC, JSON-RPC, integer limits, data sizes, and mass.",
   "homepage": "https://github.com/kweyt/magic-numbers#readme",
   "bugs": {
